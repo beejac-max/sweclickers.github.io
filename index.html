@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SweClickers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-body">
+    <nav id="top-nav">
+        <h1 id="game-title">SweClickers</h1>
+        <div class="nav-actions">
+            <button id="shop-toggle">Inköp</button>
+            <button id="reset-button">Reset Game</button>
+            <button id="manual-save-button">Spara spel</button>
+        </div>
+        <div id="stats">
+            <p>SweCoins: <span id="swe-coins">0</span><span id="swe-coins-gain"></span></p>
+            <p id="swe-coins-per-sec-container">/sec: <span id="swe-coins-per-sec">0</span></p>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div class="game-wrapper">
+            <div id="game-container">
+                <div id="onboarding-overlay">
+                    <h1 style="font-size: 3rem;">Welcome to SweClickers!</h1>
+                    <p>Type the text shown in the paragraph display into the input field below.</p>
+                    <p>Press <strong style="color: #27ae60;">[Space]</strong> to confirm words as you go, or press <strong style="color: #27ae60;">[Enter]</strong> to submit the entire paragraph at once.</p>
+                    <button id="onboarding-close-btn">Start Playing</button>
+                </div>
+
+                <main id="game-area">
+                    <div id="completeness-container">
+                        Completeness: <span id="completeness-percentage">0%</span>
+                        <div id="completeness-bar-container">
+                            <div id="completeness-bar"></div>
+                        </div>
+                    </div>
+                    <div id="paragraph-display">
+                        <!-- Paragraph text will be rendered here -->
+                    </div>
+                    <textarea id="typing-input" placeholder="Start typing here..." disabled></textarea>
+                </main>
+
+                <div id="notification"></div>
+
+                <div id="debug-overlay" style="display: none;">
+                    <h3>Debug Overlay</h3>
+                    <div id="debug-stats">
+                        <p>Paragraph Index: <span id="debug-paragraph-index">0</span></p>
+                        <p>SweCoins: <span id="debug-swe-coins">0</span></p>
+                        <p>Accuracy: <span id="debug-accuracy">0%</span></p>
+                        <p>Completeness: <span id="debug-completeness">0%</span></p>
+                        <p>Time Spent: <span id="debug-time-spent">0s</span></p>
+                        <p>Correct Chars: <span id="debug-correct-chars">0</span></p>
+                        <p>Incorrect Chars: <span id="debug-incorrect-chars">0</span></p>
+                        <p>Base Reward: <span id="debug-base-reward">0</span></p>
+                        <p>Difficulty Multiplier: <span id="debug-difficulty-multiplier">0</span></p>
+                        <p>Final Reward: <span id="debug-final-reward">0</span></p>
+                        <p>Completion Bonus: <span id="debug-completion-bonus">0</span></p>
+                    </div>
+                </div>
+
+                <div id="dev-menu" style="display: none;">
+                    <h3>Dev Menu</h3>
+                    <hr>
+                    <h4 class="dev-menu-h4">Simulate Submission</h4>
+                    <button id="sim-100">Submit 100% Correct/Complete</button>
+                    <button id="sim-50">Submit 50% Correct/Complete</button>
+                    <button id="sim-0">Submit 0% Correct/Complete</button>
+                    <hr>
+                    <button id="add-10000">Add 10,000 SweCoins</button>
+                    <button id="add-100000">Add 100,000 SweCoins</button>
+                    <button id="add-1000000">Add 1,000,000 SweCoins</button>
+                    <button id="unlimited-swecoins">Unlimited SweCoins</button>
+                    <button id="skip-paragraph">Skip Paragraph</button>
+                </div>
+
+                <aside id="shop-sidebar">
+                    <h2>Inköp</h2>
+                    <div id="available-upgrades"></div>
+                    <hr>
+                    <h3>Redaktionen</h3>
+                    <div id="active-improvements"></div>
+                </aside>
+            </div>
+
+            <div id="game-over-overlay" style="display: none;">
+                <h1 style="color: red; font-size: 5rem;">GAME OVER</h1>
+                <button id="game-over-reset" style="padding: 1rem 2rem; font-size: 1.5rem; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer;">Spela igen</button>
+            </div>
+
+
+
+        </div>
+        <div id="worker-container"></div>
+    </main>
+    <script src="game.js"></script>
+</body>
+</html>
